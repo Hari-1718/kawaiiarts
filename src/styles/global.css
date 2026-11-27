@@ -1,69 +1,59 @@
-/* Variables removed - see index.css */
-/* Global styles and resets below */
-
 * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  min-width: 320px;
+  font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--primary-bg);
+  color: var(--text-color);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Ensure smooth transitions for all elements */
-* {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+.site-main {
+  padding-top: 72px;
 }
 
-/* Global removal of default browser outlines and highlights */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #53766e;
+  outline-offset: 3px;
+}
+
 button,
-a,
-input[type="button"],
-input[type="submit"],
-input[type="reset"],
+input,
 select,
-textarea,
-[role="button"],
-[tabindex] {
-  outline: none !important;
-  box-shadow: none !important;
-  -webkit-tap-highlight-color: transparent !important;
-  -webkit-touch-callout: none !important;
-  -webkit-user-select: none !important;
-  -khtml-user-select: none !important;
-  -moz-user-select: none !important;
-  -ms-user-select: none !important;
-  user-select: none !important;
+textarea {
+  font: inherit;
 }
 
-/* Remove focus and active states globally */
-button:focus,
-button:active,
-a:focus,
-a:active,
-input[type="button"]:focus,
-input[type="button"]:active,
-input[type="submit"]:focus,
-input[type="submit"]:active,
-input[type="reset"]:focus,
-input[type="reset"]:active,
-select:focus,
-select:active,
-textarea:focus,
-textarea:active,
-[role="button"]:focus,
-[role="button"]:active,
-[tabindex]:focus,
-[tabindex]:active {
-  outline: none !important;
-  box-shadow: none !important;
-  border: none !important;
+img {
+  max-width: 100%;
 }
 
-/* Remove mobile tap highlights */
-* {
-  -webkit-tap-highlight-color: transparent !important;
+.site-main--full {
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

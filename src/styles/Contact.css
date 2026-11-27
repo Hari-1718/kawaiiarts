@@ -1,189 +1,161 @@
-/* Large KawaiiArts background text styles moved to index.css */
-
-/* Variables removed - see index.css */
-
-/* CONTAINER */
 .contact-container {
-  background: linear-gradient(135deg, var(--contact-bg), #eaf4f4);
-  padding: 4em 1.5em;
   display: flex;
-  justify-content: center;
+  min-height: calc(100vh - 72px);
   align-items: center;
-  min-height: 80vh;
-  font-family: 'Open Sans', sans-serif;
-  margin-top: 64px;
-  /* Add space below navbar */
+  padding: clamp(48px, 7vw, 88px) max(20px, calc((100vw - 1100px) / 2));
+  background: var(--primary-bg);
 }
 
-/* CONTACT CARD */
-.contact-card {
-  background: var(--card-bg);
-  text-align: center;
-  padding: 2.5em 2em;
-  max-width: 620px;
-  border-radius: var(--rounded);
-  box-shadow: 0 8px 20px var(--shadow-soft);
-  animation: fadeInContact 0.9s ease-out;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.contact-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px var(--shadow-hover);
-}
-
-/* HEADINGS */
-.contact-card h1 {
-  font-size: 2.4rem;
-  color: var(--heading-color);
-  margin-bottom: 0.5em;
-  font-family: 'Quicksand', 'Open Sans', sans-serif;
-}
-
-.contact-card p {
-  font-size: 1.1em;
-  color: var(--text-color);
-  margin: 0.8em 0;
-  line-height: 1.6;
-}
-
-/* LINKS */
-.contact-card a,
-.contact-card .phone-link {
-  text-decoration: none;
-  color: var(--heading-color);
-  font-weight: 600;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.contact-card a::after,
-.contact-card .phone-link::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  background: var(--accent-hover);
-  left: 0;
-  bottom: -2px;
-  transition: width 0.3s ease;
-}
-
-.contact-card a:hover,
-.contact-card .phone-link:hover {
-  color: var(--accent-hover);
-}
-
-.contact-card a:hover::after,
-.contact-card .phone-link:hover::after {
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.85fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 100px);
   width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-/* DETAILS SECTION */
-.contact-details {
-  margin-top: 1.2em;
-  line-height: 1.8;
+.contact-eyebrow,
+.contact-card-eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent-color);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
-.note {
-  font-size: 0.95em;
-  color: #555;
-  margin-top: 0.8em;
-  font-style: italic;
-}
-
-/* ANIMATION */
-@keyframes fadeInContact {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.contact-mail-icon {
-  transition: transform 0.2s;
-}
-
-.contact-mail-icon:hover {
-  animation: bounce 0.5s;
-}
-
-@keyframes bounce {
-  0% {
-    transform: translateY(0);
-  }
-
-  30% {
-    transform: translateY(-10px);
-  }
-
-  50% {
-    transform: translateY(0);
-  }
-
-  70% {
-    transform: translateY(-5px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.review-btn {
-  margin: 2em auto 0 auto;
-  display: block;
-  background: var(--accent-blue);
+.contact-intro h1 {
+  max-width: 580px;
+  margin: 0;
   color: var(--heading-color);
-  font-family: 'Quicksand', 'Open Sans', sans-serif;
-  font-size: 1.1em;
-  font-weight: bold;
-  padding: 0.9em 2.2em;
-  border: none;
-  border-radius: var(--rounded);
-  box-shadow: 0 4px 12px var(--shadow-soft);
-  cursor: pointer;
-  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
-  z-index: 2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
 }
 
-.review-btn:hover {
-  background: var(--accent-hover);
-  color: #fff;
-  box-shadow: 0 6px 18px var(--shadow-hover);
-  transform: translateY(-2px) scale(1.04);
+.contact-intro h1 em {
+  color: var(--accent-color);
+  font-weight: 400;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .contact-card {
-    padding: 2em 1.5em;
-  }
-
-  .contact-card h1 {
-    font-size: 2rem;
-  }
-
-  .contact-card p {
-    font-size: 1rem;
-  }
+.contact-intro > p:not(.contact-eyebrow) {
+  max-width: 480px;
+  margin: 24px 0 0;
+  color: var(--text-color);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-@media (max-width: 480px) {
-  .contact-container {
-    padding: 3em 1em;
-  }
+.contact-response {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 38px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-color);
+}
 
-  .contact-card {
-    padding: 1.8em 1.2em;
-  }
+.contact-response span {
+  color: #77796f;
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
-  .contact-card h1 {
-    font-size: 1.8rem;
+.contact-response strong {
+  color: var(--heading-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.contact-card {
+  padding: clamp(26px, 4vw, 42px);
+  border: 1px solid rgba(38, 58, 51, 0.14);
+  background: #fffdfa;
+}
+
+.contact-card h2 {
+  margin: 0 0 24px;
+  color: var(--heading-color);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.contact-methods {
+  border-top: 1px solid rgba(38, 58, 51, 0.14);
+}
+
+.contact-method {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(38, 58, 51, 0.14);
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-method > span {
+  color: #77796f;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.contact-method strong {
+  color: var(--heading-color);
+  font-size: 0.91rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-method strong span {
+  color: var(--accent-color);
+}
+
+.contact-method:hover strong {
+  color: var(--accent-color);
+}
+
+.contact-whatsapp {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 0 15px;
+  background: var(--heading-color);
+  color: #fffdfa;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.contact-whatsapp:hover {
+  background: var(--accent-color);
+}
+
+.contact-whatsapp span {
+  color: #e5aa91;
+  font-size: 1rem;
+}
+
+.contact-container :focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
   }
 }

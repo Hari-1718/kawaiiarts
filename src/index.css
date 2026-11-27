@@ -1,109 +1,54 @@
 @import "tailwindcss";
 
-/* Light Mode (Default) */
---primary-bg: #f6fbfc;
---secondary-bg: #ecf7f9;
-/* Global Accent (overridable) */
---accent-color: #a855f7;
---hover-blue: #c084fc;
---accent-blue: #b7e3ed;
---accent-mint: #d8f6f0;
---accent-cream: #faf8f1;
---text-color: #2f2f2f;
---heading-color: #244d5f;
---shadow-soft: rgba(0, 0, 0, 0.05);
---shadow-hover: rgba(0, 0, 0, 0.12);
---hover-glow: rgba(183, 227, 237, 0.5);
+:root {
+  --primary-bg: #faf8f3;
+  --secondary-bg: #f2efe8;
+  --accent-color: #b96e55;
+  --hover-blue: #9e5842;
+  --accent-blue: #dce7e0;
+  --accent-mint: #e7eee6;
+  --accent-cream: #faf8f1;
+  --text-color: #373b35;
+  --heading-color: #263a33;
+  --shadow-soft: rgba(38, 58, 51, 0.07);
+  --shadow-hover: rgba(38, 58, 51, 0.14);
+  --hover-glow: rgba(185, 110, 85, 0.14);
 
-/* Navbar specific (from navbar.css) */
---bg-navbar: linear-gradient(135deg, #f3e8ff, #e9d5ff);
---navbar-text: #1f2937;
---navbar-brand: #581c87;
---brand-color: var(--navbar-brand);
---navbar-hamburger-bg: rgba(255, 255, 255, 0.9);
+  --bg-navbar: #faf8f3;
+  --navbar-text: #373b35;
+  --navbar-brand: #263a33;
+  --brand-color: var(--navbar-brand);
+  --navbar-hamburger-bg: #f2efe8;
 
-/* Common */
---rounded: 18px;
---container-max-width: 1200px;
---section-spacing: 4rem;
+  /* Common */
+  --rounded: 18px;
+  --container-max-width: 1200px;
+  --section-spacing: 4rem;
 
-/* Component Mappings (Light Mode) */
---contact-bg: var(--primary-bg);
---gallery-bg: var(--primary-bg);
---shop-bg: var(--primary-bg);
---blog-bg: var(--primary-bg);
+  --contact-bg: var(--primary-bg);
+  --gallery-bg: var(--primary-bg);
+  --shop-bg: var(--primary-bg);
+  --blog-bg: var(--primary-bg);
 
---card-bg: #fffffffa;
---blog-card-bg: #ffffffdd;
+  --card-bg: #fffdfa;
+  --blog-card-bg: #fffdfa;
 
-/* Shop Specific */
---success-color: #10b981;
---warning-color: #f59e0b;
---highlight: #d8f3f9;
---hover-shadow: rgba(176, 226, 245, 0.4);
---accent-hover: #7dc5d4;
-/* Default accent hover */
+  /* Shop Specific */
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --highlight: #e7eee6;
+  --hover-shadow: rgba(38, 58, 51, 0.12);
+  --accent-hover: #9e5842;
 
-/* Footer Specific (Light Mode) */
---footer-primary: #581c87;
---footer-secondary: #7c3aed;
---footer-accent: #a855f7;
---footer-light: #f3e8ff;
---footer-text: #1f2937;
---footer-text-light: #6b7280;
---footer-white: #ffffff;
---footer-border: #e5e7eb;
---footer-shadow: rgba(0, 0, 0, 0.1);
---gradient-primary: linear-gradient(135deg, #581c87, #7c3aed);
---gradient-secondary: linear-gradient(135deg, #f3e8ff, #e9d5ff);
-
-[data-theme='dark'] {
-    /* Dark Mode Overrides */
-    --primary-bg: #0f172a;
-    --secondary-bg: #111827;
-    /* Global Accent (overridable) */
-    --accent-color: #a855f7;
-    --hover-blue: #7dd3fc;
-    --accent-blue: #38bdf8;
-    /* Brighter blue for dark mode */
-    --accent-mint: #1e293b;
-    /* Dark card bg */
-    --accent-cream: #1f2937;
-    /* Darker card bg */
-    --text-color: #cbd5e1;
-    --heading-color: #f1f5f9;
-    --shadow-soft: rgba(0, 0, 0, 0.4);
-    --shadow-hover: rgba(0, 0, 0, 0.6);
-    --hover-glow: rgba(56, 189, 248, 0.2);
-
-    /* Navbar specific overrides */
-    --bg-navbar: linear-gradient(135deg, #1e1b4b, #312e81);
-    --navbar-text: #e2e8f0;
-    --navbar-brand: #ffffff;
-    --brand-color: var(--navbar-brand);
-    --navbar-hamburger-bg: rgba(30, 41, 59, 0.9);
-
-    /* Contact, Gallery, Shop, Blog Mappings */
-    --contact-bg: var(--primary-bg);
-    --gallery-bg: var(--primary-bg);
-    --shop-bg: var(--primary-bg);
-    --blog-bg: var(--primary-bg);
-
-    /* Cards */
-    --card-bg: #1e293b;
-    --blog-card-bg: var(--card-bg);
-
-    /* Shop Specific */
-    --highlight: #334155;
-    --hover-shadow: rgba(56, 189, 248, 0.2);
-
-    /* Footer Dark Mode */
-    --footer-primary: #1e1b4b;
-    --footer-secondary: #312e81;
-    --footer-light: #94a3b8;
-    --footer-white: #e2e8f0;
-    --gradient-primary: linear-gradient(135deg, #0f172a, #1e1b4b);
-    --gradient-secondary: linear-gradient(135deg, #1e293b, #334155);
+  --footer-primary: #263a33;
+  --footer-secondary: #344b42;
+  --footer-accent: #b96e55;
+  --footer-light: #dce7e0;
+  --footer-text: #373b35;
+  --footer-text-light: #6b7280;
+  --footer-white: #ffffff;
+  --footer-border: #e5e7eb;
+  --footer-shadow: rgba(0, 0, 0, 0.1);
 }
 
 body {

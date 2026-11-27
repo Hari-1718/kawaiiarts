@@ -1,12 +1,13 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import AddressForm from '../components/AddressForm';
 import shop1 from '../assets/gallery/shop1.jpg';
 import shop2 from '../assets/gallery/shop2.jpg';
 import shop3 from '../assets/gallery/shop3.jpg';
-import '../styles/Shop.css';
 import { Sidebar, SidebarBody, SidebarLink } from "../components/ui/sidebar";
 import {
   IconArrowLeft,
@@ -52,7 +53,7 @@ const products = [
 const Ecommerce = () => {
   const { user, loading: authLoading, isAuthenticated, logout } = useAuth();
   const [shippingAddress, setShippingAddress] = useState(null);
-  const navigate = useNavigate();
+  const router = useRouter();
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [showCart, setShowCart] = useState(false);
@@ -66,10 +67,10 @@ const Ecommerce = () => {
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
-      navigate('/auth');
+      router.push('/auth');
       return;
     }
-  }, [authLoading, isAuthenticated, navigate]);
+  }, [authLoading, isAuthenticated, router]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -91,7 +92,7 @@ const Ecommerce = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/auth');
+    router.push('/auth');
   };
 
   const links = [
@@ -161,7 +162,7 @@ const Ecommerce = () => {
           name: item.name,
           price: item.price,
           quantity: item.quantity,
-          image: item.image
+          image: item.image.src
         })),
         totalAmount: getTotalPrice(),
         shippingAddress: shippingAddress,
@@ -194,7 +195,7 @@ const Ecommerce = () => {
           name: item.name,
           price: item.price,
           quantity: item.quantity,
-          image: item.image
+          image: item.image.src
         })),
         totalAmount: getTotalPrice(),
         shippingAddress: addressData,
@@ -325,7 +326,7 @@ const Ecommerce = () => {
                 <div className="cart-items">
                   {cart.map((item) => (
                     <div key={item.id} className="cart-item">
-                      <img src={item.image} alt={item.name} />
+                      <img src={item.image.src} alt={item.name} />
                       <div className="cart-item-details">
                         <h3>{item.name}</h3><p>₹{item.price}</p>
                         <div className="quantity-controls">
@@ -375,7 +376,7 @@ const Ecommerce = () => {
                 wishlist.map((product) => (
                   <div className="shop-item" key={product.id}>
                     <div className="product-image">
-                      <img src={product.image} alt={product.description} />
+                      <img src={product.image.src} alt={product.description} />
                       <div className="product-overlay">
                         <button className="wishlist-btn-overlay" onClick={() => addToWishlist(product)}>
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
@@ -403,7 +404,7 @@ const Ecommerce = () => {
               {products.map((product) => (
                 <div className="shop-item" key={product.id}>
                   <div className="product-image">
-                    <img src={product.image} alt={product.description} />
+                    <img src={product.image.src} alt={product.description} />
                     <div className="product-overlay">
                       <button className="wishlist-btn-overlay" onClick={() => addToWishlist(product)}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill={wishlist.find(item => item.id === product.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>

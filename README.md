@@ -1,10 +1,10 @@
-# Kawaiiarts - Ecommerce Platform
+# Kawaiiarts
 
-A modern ecommerce platform for handcrafted string art, built with React, Node.js, and MongoDB.
+A handcrafted string art storefront built with Next.js, React, Node.js, and MongoDB.
 
 ## Features
 
-### Frontend (React)
+### Frontend (Next.js)
 - 🛍️ **Ecommerce Shopping**: Browse products, add to cart, wishlist
 - 🔐 **User Authentication**: Sign up, sign in, and profile management
 - 📱 **Responsive Design**: Mobile-first approach with modern UI
@@ -22,11 +22,10 @@ A modern ecommerce platform for handcrafted string art, built with React, Node.j
 ## Tech Stack
 
 ### Frontend
+- Next.js App Router
 - React 19
-- React Router DOM
 - Axios for API calls
 - CSS3 with modern animations
-- Vite for build tooling
 
 ### Backend
 - Node.js
@@ -39,7 +38,7 @@ A modern ecommerce platform for handcrafted string art, built with React, Node.j
 ## Getting Started
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js 20.9 or higher
 - npm or yarn
 - MongoDB Atlas account
 
@@ -65,28 +64,30 @@ cd ..
 
 4. **Set up environment variables**
    
-   Create `server/config.env`:
+   Create `server/config.env` and supply your own values. Do not commit credentials:
    ```
-   MONGODB_URI=mongodb+srv://hariprasadchinimilli:Hard@2003@cluster0.bgqqqcp.mongodb.net/kawaiiarts?retryWrites=true&w=majority&appName=Cluster0
-   JWT_SECRET=kawaiiarts_jwt_secret_key_2024
+   MONGODB_URI=<your MongoDB connection string>
+   JWT_SECRET=<a strong, randomly generated secret>
    PORT=5000
    ```
 
-5. **Start the backend server**
+5. **Start the backend and Next.js frontend together**
 ```bash
-cd server
 npm run dev
 ```
 
-6. **Start the frontend development server**
+The frontend is available at `http://localhost:1797` and the backend at `http://localhost:5000`.
+
+To run either process separately:
 ```bash
-# In a new terminal
-npm run dev
+# Terminal 1
+npm run start:server
+
+# Terminal 2
+npm run start:client
 ```
 
-The application will be available at:
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:5000`
+Create a production build with `npm run build`, then serve it with `npm start`.
 
 ## Usage
 
@@ -109,6 +110,7 @@ The application will be available at:
 
 ```
 kawaiiarts/
+├── app/                    # Next.js App Router pages and layout
 ├── src/
 │   ├── components/          # React components
 │   │   ├── SignIn.jsx      # Sign in form
@@ -140,7 +142,7 @@ kawaiiarts/
 │   ├── server.js           # Main server file
 │   ├── config.env          # Environment variables
 │   └── package.json        # Backend dependencies
-├── package.json            # Frontend dependencies
+├── package.json            # Frontend dependencies and scripts
 └── README.md              # This file
 ```
 

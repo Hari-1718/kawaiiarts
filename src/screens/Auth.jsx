@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { Label } from "../components/ui/label";
 import { Input } from "../components/ui/input";
@@ -8,7 +10,7 @@ import {
     IconArrowLeft,
 } from "@tabler/icons-react";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 
 export default function Auth() {
     const [isLogin, setIsLogin] = useState(true);
@@ -19,7 +21,7 @@ export default function Auth() {
     const [error, setError] = useState("");
 
     const { login, register } = useAuth();
-    const navigate = useNavigate();
+    const router = useRouter();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -34,7 +36,7 @@ export default function Auth() {
         }
 
         if (result.success) {
-            navigate('/ecommerce');
+            router.push('/ecommerce');
         } else {
             setError(result.message);
         }
@@ -51,7 +53,7 @@ export default function Auth() {
             <div className="max-w-md w-full space-y-8">
                 <div className="shadow-input w-full rounded-2xl bg-white p-4 md:rounded-2xl md:p-8 dark:bg-black relative mx-4 sm:mx-0">
                     <button
-                        onClick={() => navigate('/')}
+                        onClick={() => router.push('/')}
                         className="absolute top-4 left-4 p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                         title="Back to Home"
                     >
